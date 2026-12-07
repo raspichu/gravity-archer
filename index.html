@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cosmic Gravity Archer</title>
+    <link rel="stylesheet" href="styles.css?v=test">
+    <script src="js/vector.class.js"></script>
+    <script src="js/planet.class.js"></script>
+    <script src="js/game.class.js?v=force-descending-20261009"></script>
+
+</head>
+
+<body>
+    <div id="ui-layer">
+        <div class="score-container">
+            <span>TOP SCORE: <span id="score-display" style="color:white">0</span></span>
+            <span id="record-eye" onclick="game.toggleRecordPath()" title="Toggle Record Path">👁️</span>
+        </div>
+        <div id="live-stats" style="font-size: 0.9em; color: #ffff00; opacity: 0;">
+            CURRENT SCORE: <span id="current-dist">0</span>
+        </div>
+    </div>
+
+    <div id="action-buttons">
+        <button class="btn-circle" onclick="toggleDebug()" title="Settings">⚙️</button>
+        <button id="reset-btn" class="btn-circle" onclick="game.resetLevel()" title="New Galaxy">↻</button>
+        <button id="stop-btn" class="btn-circle" onclick="game.stopCurrentArrow()" title="Stop Shot" disabled
+            style="opacity: 0.3; filter: grayscale(1); cursor: not-allowed;">🛑</button>
+    </div>
+
+    <div id="debug-panel">
+        <h3 style="margin:0 0 10px 0; border-bottom:1px solid #444;">Settings</h3>
+        <div class="debug-row">
+            <label>Gravity: <span id="gravity-val">15</span></label>
+            <input type="range" min="0" max="100" value="15" id="gravity-slider" oninput="updateGravity(this.value)">
+        </div>
+        <div class="debug-row">
+            <label>Min Planets: <span id="min-planets-val">3</span></label>
+            <input type="range" min="1" max="50" value="3" id="min-planets-slider"
+                oninput="updateMinPlanets(this.value)">
+        </div>
+        <div class="debug-row">
+            <label>Max Planets: <span id="max-planets-val">10</span></label>
+            <input type="range" min="1" max="50" value="10" id="max-planets-slider"
+                oninput="updateMaxPlanets(this.value)">
+        </div>
+        <div class="debug-row" style="margin-top:-3px; flex-direction: column; align-items: flex-start;">
+            <label>Level Seed:</label>
+            <div style="display: flex; width: 100%; gap: 5px; margin-top: 5px;">
+                <input type="text" id="seed-input"
+                    style="flex-grow: 1; background: #222; color: #00ffff; border: 1px solid #444; padding: 4px; font-family: monospace;"
+                    onchange="game.initLevel(this.value)">
+                <button onclick="copySeed()"
+                    style="cursor: pointer; background: #444; color: white; border: none; padding: 0 8px;">📋</button>
+            </div>
+        </div>
+        <div class="debug-row">
+            <label style="display:flex; align-items:center; cursor:pointer;">
+                <input type="checkbox" id="full-trajectory-check" style="width:auto; margin-right:8px;">
+                Show Arrow Path
+            </label>
+        </div>
+        <div class="debug-row" style="margin-top: 10px;">
+            <button onclick="game.tryToSolve()" id="autosolve-btn" style="width: 100%; cursor: pointer; background: linear-gradient(135deg, #444 0%, #222 100%); 
+               color: #00ffff; border: 1px solid #00ffff; padding: 8px; font-weight: bold; 
+               display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 4px;
+               transition: all 0.2s ease;">
+                Brute Auto-Solve
+            </button>
+            <button onclick="game.bruteGetMaxPoints()" id="max-points-btn" style="width: 100%; cursor: pointer; background: linear-gradient(135deg, #442244 0%, #221122 100%); 
+               color: #ff66ff; border: 1px solid #ff66ff; padding: 8px; font-weight: bold; margin-top: 8px;
+               display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 4px;
+               transition: all 0.2s ease;">
+                Brute Get Max Points
+            </button>
+        </div>
+    </div>
+
+    <div id="message"></div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

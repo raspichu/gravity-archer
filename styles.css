@@ -1,0 +1,218 @@
+ body {
+     margin: 0;
+     overflow: hidden;
+     background-color: #0b0b1a;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     color: white;
+     user-select: none;
+ }
+
+ canvas {
+     display: block;
+ }
+
+ #ui-layer {
+     position: absolute;
+     left: 20px;
+     bottom: 20px;
+     pointer-events: none;
+     font-size: 18px;
+     font-weight: bold;
+     text-shadow: 0 0 5px black;
+     color: rgba(0, 204, 255, 0.8);
+     font-family: monospace;
+     display: flex;
+     flex-direction: column;
+     gap: 5px;
+ }
+
+ .score-container {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+ }
+
+ #record-eye {
+     cursor: pointer;
+     pointer-events: auto;
+     font-size: 20px;
+     display: none;
+     /* Hidden by default */
+     transition: opacity 0.2s;
+ }
+
+ #record-eye:hover {
+     opacity: 1;
+     color: white;
+ }
+
+ #message {
+     position: absolute;
+     top: 25%;
+     /* Slightly lower for better visibility */
+     left: 50%;
+     transform: translate(-50%, -50%);
+     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+     font-size: 42px;
+     /* Bigger and bolder */
+     font-weight: 900;
+     letter-spacing: 4px;
+     text-transform: uppercase;
+     display: none;
+     text-align: center;
+     pointer-events: none;
+     z-index: 100;
+
+     /* Animation settings */
+     transition: opacity 0.3s ease;
+     animation: messagePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ }
+
+ @keyframes messagePop {
+     0% {
+         transform: translate(-50%, -20%) scale(0.5);
+         opacity: 0;
+     }
+
+     100% {
+         transform: translate(-50%, -50%) scale(1);
+         opacity: 1;
+     }
+ }
+
+ /* Specific glows for different results */
+ .hit-text {
+     text-shadow: 0 0 20px rgba(68, 255, 68, 0.6), 0 0 40px rgba(68, 255, 68, 0.2);
+ }
+
+ .lost-text {
+     text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+ }
+
+ #action-buttons {
+     position: absolute;
+     top: 20px;
+     right: 20px;
+     display: flex;
+     gap: 10px;
+     pointer-events: auto;
+ }
+
+ .btn-circle {
+     width: 50px;
+     height: 50px;
+     border-radius: 50%;
+     background: rgba(255, 255, 255, 0.1);
+     color: white;
+     border: 1px solid rgba(255, 255, 255, 0.2);
+     cursor: pointer;
+     font-size: 24px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     transition: all 0.2s;
+ }
+
+ .btn-circle:hover {
+     background: rgba(255, 255, 255, 0.2);
+ }
+
+ #reset-btn {
+     background: rgba(255, 68, 68, 0.6);
+ }
+
+ #reset-btn:hover {
+     background: rgba(255, 68, 68, 0.8);
+ }
+
+ .debug-row {
+     margin-bottom: 10px;
+ }
+
+ .debug-row label {
+     display: block;
+     font-size: 12px;
+     color: #aaa;
+ }
+
+ input[type="range"] {
+     width: 100%;
+ }
+
+ #record-eye {
+     height: 20px;
+     cursor: pointer;
+     transition: all 0.3s ease;
+     vertical-align: middle;
+     filter: drop-shadow(0 0 2px rgba(0, 255, 255, 0.5));
+ }
+
+ #record-eye:hover {
+     transform: scale(1.2);
+     filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.8));
+ }
+
+ #action-buttons {
+     position: fixed;
+     right: 20px;
+     display: flex;
+     flex-direction: column;
+     /* Apilados verticalmente */
+     gap: 12px;
+     z-index: 1000;
+ }
+
+ .btn-circle {
+     display: flex !important;
+     align-items: center !important;
+     justify-content: center !important;
+
+     padding: 0 !important;
+     line-height: 1 !important;
+     font-family: Arial, sans-serif;
+ }
+
+ #debug-panel {
+     position: absolute;
+     top: 10px;
+     right: 80px;
+     background: rgba(0, 0, 0, 0.9);
+     padding: 15px;
+     border-radius: 8px;
+     border: 1px solid #444;
+     display: none;
+     pointer-events: auto;
+     width: 220px;
+     z-index: 2000;
+ }
+
+ @media (max-width: 600px) {
+     #action-buttons {
+         flex-direction: row;
+         right: 50%;
+         transform: translateX(50%);
+     }
+
+     .btn-circle {
+         width: 55px;
+         height: 55px;
+     }
+
+     #debug-panel {
+         top: 80px;
+         right: 50%;
+         transform: translateX(50%);
+         width: 85%;
+         max-height: 70vh;
+         overflow-y: auto;
+     }
+
+     .debug-row label {
+         font-size: 14px;
+         margin-bottom: 5px;
+     }
+
+     input[type="range"] {
+         height: 30px;
+     }
+ }
